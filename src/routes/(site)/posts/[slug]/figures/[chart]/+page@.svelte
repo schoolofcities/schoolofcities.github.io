@@ -1,6 +1,6 @@
 <script>
-	import ChartFrame from '$lib/ChartFrame.svelte';
-	import PostMeta from '$lib/PostMeta.svelte';
+	import ChartFrame from '$lib/posts/ChartFrame.svelte';
+	import PostMeta from '$lib/posts/PostMeta.svelte';
 	import Password from '$lib/Password.svelte';
 
 	let { data } = $props();

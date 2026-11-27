@@ -1,0 +1,11 @@
+{
+	"title": "Mapping how the Toronto region travels",
+	"type": "explorer",
+	"url": "https://schoolofcities.github.io/transportation-tomorrow-survey/map",
+	"summary": "Explore mode share, trip patterns, demographics, transit, and cycling infrastructure across the Greater Golden Horseshoe, zone by zone.",
+	"authors": ["Jeff Allen", "Muhammad Khalis Bin Samion"],
+	"published": "2025-04-10",
+	"geography": ["Ontario", "Durham Region", "York Region", "Toronto, ON", "Peel Region", "Halton Region", "Hamilton, ON", "Northumberland County", "Peterborough County", "Peterborough, ON", "Kawartha Lakes, ON", "Simcoe County", "Barrie, ON", "Orillia, ON", "Dufferin County", "Wellington County", "Guelph, ON", "Waterloo Region", "Brant County", "Brantford, ON", "Haldimand County", "Niagara Region"],
+	"tags": ["public transit", "walking", "cycling", "driving", "demographics"],
+	"project": "transportation-tomorrow-survey"
+}

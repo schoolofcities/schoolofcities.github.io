@@ -1,5 +1,5 @@
 <script>
-	import { documentGroups, formatAuthorList } from './meta.js';
+	import { documentGroups, formatAuthorList } from '../meta.js';
 
 	let { meta } = $props();
 

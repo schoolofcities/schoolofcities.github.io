@@ -1,7 +1,7 @@
 <script>
 	import { scaleLinear, mean } from 'd3';
 	import data from '../data/turnout-and-mayoral-vote.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	const years = [2014, 2018, 2022];
 

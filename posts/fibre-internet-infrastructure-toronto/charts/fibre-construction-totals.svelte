@@ -5,7 +5,7 @@
 	import rogersMap from '../images/fibre-rogers-qgis.png';
 	import beanfieldMap from '../images/fibre-bean-qgis.png';
 	import allMap from '../images/fibre-all-qgis.png';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	// Same company colours on the bars and the maps.
 	const colors = {

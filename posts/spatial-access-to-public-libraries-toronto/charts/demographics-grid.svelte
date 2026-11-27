@@ -18,7 +18,7 @@
 	import firstGenImmigrants from '../images/demographics-first-gen-immigrants.png';
 	import seniors from '../images/demographics-seniors.png';
 	import children from '../images/demographics-children.png';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	// Colours and breaks describe what the PNGs already show, so the legend can't
 	// disagree with the image unless the maps are re-exported without updating

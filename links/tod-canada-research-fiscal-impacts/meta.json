@@ -1,0 +1,27 @@
+{
+	"title": "Fiscal impacts of transit-oriented development",
+	"type": "post",
+	"url": "https://schoolofcities.github.io/tod-canada/research/fiscal-impacts",
+	"summary": "Examines whether TOD generates net revenues or costs for municipal governments.",
+	"authors": [
+		"Alex Hempel",
+		"Kathryn Exon Smith",
+		"Jeff Allen"
+	],
+	"published": "2026-06-09",
+	"geography": [
+		"Canada",
+		"Vancouver, BC",
+		"Mississauga, ON",
+		"Edmonton, AB",
+		"Waterloo, ON",
+		"Brossard, QC"
+	],
+	"tags": [
+		"transit-oriented development",
+		"local government",
+		"economy",
+		"public transit"
+	],
+	"project": "transit-oriented-development"
+}

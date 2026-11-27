@@ -1,6 +1,6 @@
 <script>
 	import overlapMap from '../images/fibre-overlap-qgis.png';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	// One 1080x580 map made in QGIS: streets where one company built in
 	// brandYellow, where more than one built in brandPurple. The key matches

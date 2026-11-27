@@ -513,7 +513,7 @@ async function main() {
 	});
 	let posts;
 	try {
-		({ posts } = await server.ssrLoadModule('/src/lib/posts.js'));
+		({ posts } = await server.ssrLoadModule('/src/lib/posts/posts.js'));
 	} finally {
 		await server.close();
 	}

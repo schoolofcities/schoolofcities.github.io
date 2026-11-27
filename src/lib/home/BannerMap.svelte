@@ -1,18 +1,34 @@
 <script>
 	// A faint map of Toronto behind the home banner: OpenStreetMap's Shortbread vector
 	// tiles, drawn as water, roads, and rail only, in a few shades of the banner's own
-	// navy, with no labels. It can be dragged a little. It is loaded in the browser only,
-	// after the page, so until then (and offline) the banner is just navy.
+	// colour, with no labels. It can be dragged a little. It is loaded in the browser only,
+	// after the page, so until then (and offline) the banner is just its plain colour.
+	//
+	// No colour is written here. The map library needs colours as strings, not CSS
+	// variables, so they are read in the browser: the background from the banner itself
+	// (its background-color in +page.svelte, a brand token), and the campus rings from
+	// --brandLightBlue in styles.css. Change the banner's colour there and the map follows.
 	import { onMount } from 'svelte';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 
-	// The banner's navy, and shades of it: water a little darker, streets a little lighter
-	// (but only just).
-	const NAVY = '#1E3765';
-	const WATER = '#1a3059';
-	const MINOR = '#223c68';
-	const MAJOR = '#27437a';
-	const RAIL = '#2f4d82';
+	// "rgb(0, 127, 163)" (how a browser reports a colour) -> [0, 127, 163].
+	const channels = (rgb) => rgb.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+
+	// A colour moved a fraction `t` of the way towards `to`, as a string the map can use.
+	const mix = (from, to, t) => `rgb(${from.map((c, i) => Math.round(c + (to[i] - c) * t)).join(', ')})`;
+
+	// The banner's colour, and shades of it: water a little darker, streets a little lighter
+	// (but only just), rail lightest.
+	function shadesOf(background) {
+		const base = channels(background);
+		return {
+			background,
+			water: mix(base, [0, 0, 0], 0.1),
+			minor: mix(base, [255, 255, 255], 0.03),
+			major: mix(base, [255, 255, 255], 0.08),
+			rail: mix(base, [255, 255, 255], 0.13)
+		};
+	}
 
 	// The three University of Toronto campuses, each a faint dot with rings spreading out
 	// from it like sound, the way the Toronto sound map draws its points.
@@ -21,14 +37,14 @@
 		{ name: 'Mississauga', lngLat: [-79.6639, 43.549] },
 		{ name: 'Scarborough', lngLat: [-79.1866, 43.7845] }
 	];
-	const WAVE = '#6FC7EA'; // the light blue of the dot chart
 	const PERIOD = 6000; // ms for a ring to spread out and fade
 	const RINGS = 3;
 	const REACH = 120; // px a ring spreads to
 
 	const widthByZoom = (small, big) => ['interpolate', ['linear'], ['zoom'], 9, small, 13, big];
 
-	const style = {
+	// The map's style, in the colours from shadesOf().
+	const styleFor = (colour) => ({
 		version: 8,
 		sources: {
 			osm: {
@@ -38,15 +54,15 @@
 			}
 		},
 		layers: [
-			{ id: 'background', type: 'background', paint: { 'background-color': NAVY } },
-			{ id: 'ocean', type: 'fill', source: 'osm', 'source-layer': 'ocean', paint: { 'fill-color': WATER } },
-			{ id: 'water', type: 'fill', source: 'osm', 'source-layer': 'water_polygons', paint: { 'fill-color': WATER } },
+			{ id: 'background', type: 'background', paint: { 'background-color': colour.background } },
+			{ id: 'ocean', type: 'fill', source: 'osm', 'source-layer': 'ocean', paint: { 'fill-color': colour.water } },
+			{ id: 'water', type: 'fill', source: 'osm', 'source-layer': 'water_polygons', paint: { 'fill-color': colour.water } },
 			{
 				id: 'rivers',
 				type: 'line',
 				source: 'osm',
 				'source-layer': 'water_lines',
-				paint: { 'line-color': WATER, 'line-width': widthByZoom(0.8, 3) }
+				paint: { 'line-color': colour.water, 'line-width': widthByZoom(0.8, 3) }
 			},
 			{
 				id: 'minor-streets',
@@ -56,7 +72,7 @@
 				minzoom: 9.5,
 				filter: ['in', ['get', 'kind'], ['literal', ['tertiary', 'unclassified', 'residential', 'living_street']]],
 				layout: { 'line-cap': 'round', 'line-join': 'round' },
-				paint: { 'line-color': MINOR, 'line-width': widthByZoom(0.4, 1.4) }
+				paint: { 'line-color': colour.minor, 'line-width': widthByZoom(0.4, 1.4) }
 			},
 			{
 				id: 'major-streets',
@@ -65,7 +81,7 @@
 				'source-layer': 'streets',
 				filter: ['in', ['get', 'kind'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
 				layout: { 'line-cap': 'round', 'line-join': 'round' },
-				paint: { 'line-color': MAJOR, 'line-width': widthByZoom(0.7, 2.6) }
+				paint: { 'line-color': colour.major, 'line-width': widthByZoom(0.7, 2.6) }
 			},
 			{
 				id: 'rail',
@@ -79,10 +95,10 @@
 					['in', ['get', 'kind'], ['literal', ['rail', 'light_rail', 'subway']]],
 					['!', ['has', 'service']]
 				],
-				paint: { 'line-color': RAIL, 'line-width': widthByZoom(0.7, 1.6) }
+				paint: { 'line-color': colour.rail, 'line-width': widthByZoom(0.7, 1.6) }
 			}
 		]
-	};
+	});
 
 	let container = $state();
 	let ready = $state(false);
@@ -98,9 +114,14 @@
 			// A finger is for scrolling the page, so touch screens get no dragging.
 			const canDrag = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+			// The colours, read from the page (see the top of this file): the banner's own
+			// background, which this map sits in, and the brand light blue for the campus rings.
+			const colour = shadesOf(getComputedStyle(container.parentElement).backgroundColor);
+			const wave = getComputedStyle(document.documentElement).getPropertyValue('--brandLightBlue').trim();
+
 			map = new maplibregl.Map({
 				container,
-				style,
+				style: styleFor(colour),
 				center: [-79.43, 43.7],
 				zoom: 10, // only until the campuses are fitted, just below
 				minZoom: 6,
@@ -170,8 +191,8 @@
 			function draw(now) {
 				const { clientWidth: w, clientHeight: h } = map.getContainer();
 				ctx.clearRect(0, 0, w, h);
-				ctx.strokeStyle = WAVE;
-				ctx.fillStyle = WAVE;
+				ctx.strokeStyle = wave;
+				ctx.fillStyle = wave;
 				for (const campus of CAMPUSES) {
 					const { x, y } = map.project(campus.lngLat);
 					for (let i = 0; i < (reduced ? 1 : RINGS); i++) {
@@ -210,7 +231,7 @@
 				};
 				requestAnimationFrame(loop);
 			}
-			map.on('error', () => {}); // offline, or a tile failed: the navy stays
+			map.on('error', () => {}); // offline, or a tile failed: the plain banner colour stays
 		})();
 
 		return () => {
@@ -224,7 +245,7 @@
 
 <style>
 	/* The left two thirds of the banner, behind the title text, easing out at its right
-	   edge into the plain navy the chart sits on. Below 1100px the banner stacks, and
+	   edge into the plain banner colour the chart sits on. Below 1100px the banner stacks, and
 	   the map spans it. */
 	.map {
 		position: absolute;

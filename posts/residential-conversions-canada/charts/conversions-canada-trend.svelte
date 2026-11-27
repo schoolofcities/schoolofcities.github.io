@@ -1,7 +1,7 @@
 <script>
 	import { scaleLinear, format } from 'd3';
 	import data from '../data/canada-annual.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	const fmt = format(',');
 

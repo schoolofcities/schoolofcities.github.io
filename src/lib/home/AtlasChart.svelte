@@ -12,16 +12,16 @@
 	// so it is hidden from assistive tech.
 	import { onMount } from 'svelte';
 	import { forceSimulation, forceX, forceY, forceCollide, pack, hierarchy, easeCubicInOut, timer } from 'd3';
-	import { catalogue, TYPES } from './catalogue.js';
+	import { catalogue, KINDS, KIND_COLOUR } from './catalogue.js';
 	import outline from './toronto-outline.json';
 
 	const W = 640;
 	const H = 440;
 	const R = 12; // dot radius
 
-	// Light enough for the navy banner it sits on.
-	const COLOUR = { post: '#6FC7EA', feature: '#C58BD0', explorer: '#8DBF2E', project: '#F1C500' };
-	const ORDER = TYPES.map(([type]) => type);
+	// Dots are coloured by kind (Read, Explore, Projects), from KIND_COLOUR in catalogue.js, as on
+	// the home page's filters and cards.
+	const ORDER = KINDS.map(([kind]) => kind);
 
 	const items = catalogue;
 
@@ -65,7 +65,7 @@
 	const yearSlot = new Map();
 	stacks.forEach((stack, col) => {
 		stack
-			.toSorted((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) || a.title.localeCompare(b.title))
+			.toSorted((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.title.localeCompare(b.title))
 			.forEach((item, row) => yearSlot.set(item.id, { x: yearLeft + col * stepX + stepX / 2, y: yearBottom - row * stepY }));
 	});
 	const year = items.map((item) => yearSlot.get(item.id));
@@ -241,7 +241,17 @@
 <div class="atlas-wrap">
 	<svg class="atlas" viewBox="0 0 {W} {H}" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
 		{#each items as item, i (item.id)}
-			<circle cx={x[i]} cy={y[i]} r={R} fill={COLOUR[item.type]} />
+			<!-- TRIAL: a 1px white outline on every dot. -->
+			<!-- Colours set as styles, not attributes, so they can be brand tokens (var(...)). -->
+			<circle
+				cx={x[i]}
+				cy={y[i]}
+				r={R}
+				style:fill={KIND_COLOUR[item.kind]}
+				style:stroke="var(--brandWhite)"
+				stroke-width="1"
+				vector-effect="non-scaling-stroke"
+			/>
 		{/each}
 	</svg>
 </div>

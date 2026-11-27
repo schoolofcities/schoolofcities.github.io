@@ -1,5 +1,5 @@
 <script>
-	import ChartFrame from '$lib/ChartFrame.svelte';
+	import ChartFrame from '$lib/posts/ChartFrame.svelte';
 	import charts from './charts.js';
 	import meta from './meta.json';
 	import SidewalkCoverageMap from './charts/sidewalk-coverage-map.svelte';

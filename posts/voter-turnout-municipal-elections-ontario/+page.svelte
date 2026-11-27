@@ -1,13 +1,13 @@
 <script>
-	import ChartFrame from '$lib/ChartFrame.svelte';
+	import ChartFrame from '$lib/posts/ChartFrame.svelte';
 	import charts from './charts.js';
 	import meta from './meta.json';
 	import TurnoutByElection from './charts/turnout-by-election.svelte';
 	import TurnoutByMayoralVote from './charts/turnout-by-mayoral-vote.svelte';
 	import TurnoutByInternetVoting from './charts/turnout-by-internet-voting.svelte';
-	import Footnote from '$lib/footnotes/Footnote.svelte';
-	import Footnotes from '$lib/footnotes/Footnotes.svelte';
-	import { createFootnoteStore } from '$lib/footnotes/footnoteUtils.js';
+	import Footnote from '$lib/posts/footnotes/Footnote.svelte';
+	import Footnotes from '$lib/posts/footnotes/Footnotes.svelte';
+	import { createFootnoteStore } from '$lib/posts/footnotes/footnoteUtils.js';
 
 	const dataUrl = 'https://open.canada.ca/data/en/dataset/a5871234-ed52-4c79-af33-b205aee59fd3';
 

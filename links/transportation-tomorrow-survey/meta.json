@@ -1,0 +1,16 @@
+{
+	"title": "Travel patterns in the Toronto region",
+	"type": "project",
+	"url": "https://schoolofcities.github.io/transportation-tomorrow-survey/",
+	"summary": "Maps and charts of how people travel across Toronto and the Greater Golden Horseshoe, using data from the 2022/23 Transportation Tomorrow Survey.",
+	"authors": ["Jeff Allen", "Muhammad Khalis Bin Samion", "Polina Gorn"],
+	"published": "2025-04-01",
+	"geography": ["Ontario", "Durham Region", "York Region", "Toronto, ON", "Peel Region", "Halton Region", "Hamilton, ON", "Northumberland County", "Peterborough County", "Peterborough, ON", "Kawartha Lakes, ON", "Simcoe County", "Barrie, ON", "Orillia, ON", "Dufferin County", "Wellington County", "Guelph, ON", "Waterloo Region", "Brant County", "Brantford, ON", "Haldimand County", "Niagara Region"],
+	"tags": ["public transit", "walking", "cycling", "driving", "demographics"],
+	"changelog": [
+		{ "date": "2025-04-10", "note": "Added: Mapping how the Toronto region travels" },
+		{ "date": "2025-06-10", "note": "Added: Mapping mode share in Toronto via weaving space" },
+		{ "date": "2026-02-27", "note": "Added: Arc diagram of Yonge-University subway line (Line 1) trips" },
+		{ "date": "2026-04-30", "note": "Added: Charting mode share in Toronto via ternary charts" }
+	]
+}

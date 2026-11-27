@@ -1,4 +1,4 @@
-import { resolveDownloads } from '$lib/downloads.js';
+import { resolveDownloads } from '$lib/posts/downloads.js';
 
 const dataUrls = import.meta.glob('./data/*', { eager: true, query: '?url', import: 'default' });
 const pngUrls = import.meta.glob('./published/*/*.png', {

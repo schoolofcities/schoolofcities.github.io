@@ -1,7 +1,7 @@
 <script>
 	import { scaleLinear, group, sum } from 'd3';
 	import data from '../data/conversions-share-by-year.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	// Scale 0% to 25%: the highest point is Toronto in 2022 (20.8%). Recheck if the data is updated.
 	const shown = 8;

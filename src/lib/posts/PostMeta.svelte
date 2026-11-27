@@ -5,8 +5,8 @@
 	// Absolute URLs throughout: crawlers won't resolve relative ones. Route paths
 	// get SITE_ORIGIN + BASE_PATH; asset URLs from Vite already carry the base,
 	// so they only get SITE_ORIGIN.
-	import { BASE_PATH, SITE_ORIGIN } from './site.js';
-	import { lastUpdated, licenseUrl, socialImage } from './meta.js';
+	import { BASE_PATH, SITE_ORIGIN } from '../site.js';
+	import { lastUpdated, licenseUrl, socialImage } from '../meta.js';
 
 	// `card` is the post's card.png URL, if it has one (see socialImage).
 	let { meta, charts, card, route, noindex = false } = $props();

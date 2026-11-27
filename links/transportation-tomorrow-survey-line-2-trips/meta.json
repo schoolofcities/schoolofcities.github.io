@@ -1,0 +1,11 @@
+{
+	"title": "Arc diagram of Bloor-Danforth subway (Line 2) trips",
+	"type": "post",
+	"url": "https://schoolofcities.github.io/transportation-tomorrow-survey/line-2-trips",
+	"summary": "An arc diagram of morning rush-hour trips between stations on the Bloor-Danforth subway line.",
+	"authors": ["Jeff Allen"],
+	"published": "2025-04-01",
+	"geography": ["Toronto, ON"],
+	"tags": ["public transit", "activity patterns"],
+	"project": "transportation-tomorrow-survey"
+}

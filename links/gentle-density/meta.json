@@ -3,7 +3,7 @@
 	"type": "project",
 	"url": "https://schoolofcities.github.io/gentle-density/",
 	"summary": "Maps, data, and analysis tracking how gentle density, such as accessory dwelling units, laneway and garden suites, rooming houses and small multiplexes, is permitted and built in Toronto and other Canadian cities.",
-	"authors": ["Jeff Allen"],
+	"authors": ["Jeff Allen", "Ahmad Al-Musa", "Remus Herteg", "Qi-Sheng Chen", "Priya Perwani", "Muhammad Khalis bin Samion"],
 	"published": "2022-12-02",
 	"geography": ["Canada", "Toronto, ON"],
 	"tags": ["housing", "land use", "zoning", "policy"],

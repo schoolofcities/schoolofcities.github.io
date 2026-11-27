@@ -1,0 +1,25 @@
+{
+	"title": "Transit-oriented development case study: Northfield station",
+	"type": "feature",
+	"url": "https://schoolofcities.github.io/tod-canada/case-study/northfield",
+	"summary": "How can we transform industrial land into a vibrant community that attracts – and keeps – jobs and talent?",
+	"authors": [
+		"Sarah Chan",
+		"Kathryn Exon Smith",
+		"Anika Reisha Taboy",
+		"Jeff Allen",
+		"Polina Gorn",
+		"Isabeaux Graham"
+	],
+	"published": "2026-06-09",
+	"geography": [
+		"Waterloo, ON"
+	],
+	"tags": [
+		"transit-oriented development",
+		"public transit",
+		"housing",
+		"land use"
+	],
+	"project": "transit-oriented-development"
+}

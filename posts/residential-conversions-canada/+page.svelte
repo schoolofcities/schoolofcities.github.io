@@ -1,5 +1,5 @@
 <script>
-	import ChartFrame from '$lib/ChartFrame.svelte';
+	import ChartFrame from '$lib/posts/ChartFrame.svelte';
 	import charts from './charts.js';
 	import meta from './meta.json';
 	import ConversionsCanadaTrend from './charts/conversions-canada-trend.svelte';
@@ -9,9 +9,9 @@
 	import singleToMultiple from './images/conversion-single-to-multiple.svg';
 	import multipleToMultiple from './images/conversion-multiple-to-multiple.svg';
 	import nonResToRes from './images/conversion-non-residential-to-residential.svg';
-	import Footnote from '$lib/footnotes/Footnote.svelte';
-	import Footnotes from '$lib/footnotes/Footnotes.svelte';
-	import { createFootnoteStore } from '$lib/footnotes/footnoteUtils.js';
+	import Footnote from '$lib/posts/footnotes/Footnote.svelte';
+	import Footnotes from '$lib/posts/footnotes/Footnotes.svelte';
+	import { createFootnoteStore } from '$lib/posts/footnotes/footnoteUtils.js';
 
 	const surveyUrl = 'https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=2802';
 

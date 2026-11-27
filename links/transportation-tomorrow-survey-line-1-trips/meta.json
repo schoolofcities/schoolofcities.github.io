@@ -1,0 +1,11 @@
+{
+	"title": "Arc diagram of Yonge-University subway line (Line 1) trips",
+	"type": "post",
+	"url": "https://schoolofcities.github.io/transportation-tomorrow-survey/line-1-trips",
+	"summary": "An arc diagram of trips between stations on the Yonge-University subway line.",
+	"authors": ["Jeff Allen"],
+	"published": "2026-02-27",
+	"geography": ["Toronto, ON"],
+	"tags": ["public transit", "activity patterns"],
+	"project": "transportation-tomorrow-survey"
+}

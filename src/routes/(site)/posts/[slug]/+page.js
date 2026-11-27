@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { posts } from '$lib/posts.js';
+import { posts } from '$lib/posts/posts.js';
 
 export const prerender = true;
 export const entries = () => Object.keys(posts).map((slug) => ({ slug }));

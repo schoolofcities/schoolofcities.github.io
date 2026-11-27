@@ -1,6 +1,6 @@
 <script>
 	import mapImage from '../images/toronto-libraries-access.png';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	// Sampled from the pre-rendered PNGs' own fill colors, so the legend bar matches what's drawn.
 	const bandColors = ['#4d6185', '#42a7c4', '#93d9f5'];

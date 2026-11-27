@@ -89,6 +89,9 @@
 	--brandGray90: #1A1A1A;
 	--brandGray95: #0D0D0D;
 	--brandPageBackground: #fafafd;
+	/* Derived from the brand colours above, not new colours: the thin line between sections on a
+	   blue band (the home page's banner and About band). */
+	--ruleOnBlue: color-mix(in srgb, var(--brandWhite) 40%, transparent);
 }
 
 
