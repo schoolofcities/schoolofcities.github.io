@@ -1,0 +1,32 @@
+{
+	"title": "Are rents really falling in Canada?",
+	"type": "post",
+	"summary": "In almost all cities across the country, asking rents in 2026 remain well above their 2019 amounts.",
+	"authors": [
+		"Aniket Kali"
+	],
+	"published": "2026-11-30",
+	"license": "CC-BY-4.0",
+	"protected": false,
+	"geography": [
+		"Canada"
+	],
+	"tags": [
+		"housing",
+		"economy",
+		"media"
+	],
+	"documents": [
+		{
+			"relation": "from",
+			"type": "code",
+			"authors": [
+				"School of Cities"
+			],
+			"year": 2026,
+			"title": "Renters: data, code and classified headlines for housing affordability and rental market analysis",
+			"link": "https://github.com/schoolofcities/renters",
+			"linkType": "GitHub"
+		}
+	]
+}

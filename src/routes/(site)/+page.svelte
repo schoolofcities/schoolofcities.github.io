@@ -219,15 +219,15 @@
 {#snippet card(item, footer = true)}
 	<a
 		href={hrefOf(item)}
-		target={item.external ? '_blank' : undefined}
-		rel={item.external ? 'noopener noreferrer' : undefined}
+		target="_blank"
+		rel="noopener noreferrer"
 	>
 		<img src={item.card} alt="" width="1200" height="630" loading="lazy" decoding="async" />
 		<div class="card-text">
 			<!-- The kind's dot, sitting on the rule under the image. Only drawn; the kind is read out in
 			     the title instead. -->
 			<span class="kind-dot" aria-hidden="true"></span>
-			<h3 class="title">{item.title}<span class="hidden-text"> ({kindLabel[item.kind]})</span>{#if item.external}<span class="hidden-text"> (opens another site)</span>{/if}</h3>
+			<h3 class="title">{item.title}<span class="hidden-text"> ({kindLabel[item.kind]})</span><span class="hidden-text"> (opens {item.external ? 'another site ' : ''}in a new tab)</span></h3>
 			<span class="summary">{item.summary}</span>
 			{#if footer}
 				<span class="footer">
@@ -270,7 +270,7 @@
 		<div class="intro">
 			<h1>Maps & Data Visualization</h1>
 			<p class="lede">
-				At the School of Cities we create maps, charts, data stories, and interactive tools that showcase urban research and help people understand cities.
+				At the School of Cities, we create maps, charts, data stories, and interactive tools to share and explore urban research.
 			</p>
 		</div>
 
@@ -567,7 +567,7 @@
 		border-bottom: 2px solid var(--brandYellow);
 		width: fit-content; /* so the line is as long as the title */
 		white-space: nowrap;
-		font-size: clamp(34px, calc(4.8vw - 6px), 66px);
+		font-size: clamp(31px, calc(4.8vw - 9px), 63px);
 		line-height: 0.98;
 		letter-spacing: -0.01em;
 		color: var(--brandWhite);
@@ -586,7 +586,7 @@
 		margin: 22px 0 0;
 		padding: 0;
 		font-family: SourceSerifItalic;
-		font-size: 22.9px;
+		font-size: 21.5px;
 		line-height: 33.9px;
 		color: var(--brandWhite);
 	}
@@ -793,12 +793,12 @@
 	}
 
 
-	/* The four kinds in even columns, kept close together at the left rather than spread across the
-	   whole line. */
+	/* The kinds at the left, each as wide as the Topic and Geography boxes: those split a third of
+	   the line in two, 28px apart, so six columns 28px apart are each exactly that wide. */
 	.filters {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 215px));
-		align-items: start;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		align-items: stretch;
 		gap: 20px 28px;
 		width: 100%;
 	}
@@ -809,14 +809,47 @@
 		display: grid;
 		grid-template-columns: 10px minmax(0, 1fr);
 		column-gap: 8px;
+		align-content: start;
 		align-items: center;
-		padding: 4px 0;
+		box-sizing: border-box;
+		/* Boxed like the search fields below. */
+		padding: 10px 13px 12px;
 		text-align: left;
 		font-family: OpenSans;
 		color: var(--brandGray65);
-		background: none;
-		border: none;
+		background: var(--brandWhite);
+		border: solid 2px var(--brandDarkBlue);
+		border-radius: 0;
 		cursor: pointer;
+		/* A flat, hard shadow, so each sits raised like a key; it presses down into it on hover and
+		   stays down when chosen. */
+		box-shadow: 3px 3px 0 var(--brandDarkBlue);
+		transition: box-shadow 0.1s, transform 0.1s, opacity 0.15s;
+	}
+
+	.filters button:hover,
+	.filters button[aria-pressed='true'] {
+		box-shadow: 1px 1px 0 var(--brandDarkBlue);
+		transform: translate(2px, 2px);
+	}
+
+	/* With another kind chosen: faded right back and flat, no shadow. It comes back on hover, since
+	   it can still be clicked to switch to it. */
+	.filters button:not(.on) {
+		opacity: 0.4;
+		box-shadow: none;
+		transform: none;
+	}
+
+	.filters button:not(.on):hover {
+		opacity: 1;
+		box-shadow: 3px 3px 0 var(--brandDarkBlue);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.filters button {
+			transition: none;
+		}
 	}
 
 	.filters .name {
@@ -1167,7 +1200,7 @@
 		h1 {
 			max-width: 12ch;
 			white-space: normal;
-			font-size: clamp(30px, calc(8vw - 6px), 66px);
+			font-size: clamp(27px, calc(8vw - 9px), 63px);
 		}
 
 		.banner-inner {
@@ -1341,8 +1374,9 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
+		/* The fields are two columns here, so four columns match the Topic and Geography boxes. */
 		.filters {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
 
@@ -1361,15 +1395,15 @@
 	}
 
 	@media screen and (max-width: 640px) {
-		/* Larger on phones: about 42px on a typical 375px-wide phone, up to 52px, with the lines
+		/* Larger on phones: about 39px on a typical 375px-wide phone, up to 49px, with the lines
 		   2px further apart than the desktop's tight 0.98. */
 		h1 {
-			font-size: clamp(40px, calc(10vw + 4px), 52px);
+			font-size: clamp(37px, calc(10vw + 1px), 49px);
 			line-height: calc(0.98em + 2px);
 		}
 
 		.lede {
-			font-size: 18.9px;
+			font-size: 17.5px;
 			line-height: 27px;
 		}
 

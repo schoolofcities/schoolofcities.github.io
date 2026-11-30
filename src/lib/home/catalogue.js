@@ -20,7 +20,7 @@ const idOf = (path) => path.split('/')[2];
  * for the home page filters, cards, and banner dot chart, in display order.
  */
 export const KINDS = [
-	['read', 'Read', 'Visual stories and short pieces on urban data and research.', '--brandLightBlue'],
+	['read', 'Read', 'Visual essays, data stories, and blog posts.', '--brandLightBlue'],
 	['explore', 'Explore', 'Data tools, interactive maps, and dashboards.', '--brandLightGreen'],
 	['project', 'Projects', 'Groups of related pieces from one project.', '--brandYellow']
 ];
