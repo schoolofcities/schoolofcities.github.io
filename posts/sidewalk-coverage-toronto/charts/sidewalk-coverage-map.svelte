@@ -1,6 +1,6 @@
 <script>
 	import mapImage from '../images/toronto-sidewalks-qgis-for-web-labels.png';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	// Sampled from the rendered PNG's own line colors, so the legend matches what's drawn.
 	// Grouped by source: the first three come from the 2019 PedNet baseline, the last

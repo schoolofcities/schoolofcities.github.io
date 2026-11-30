@@ -3,7 +3,7 @@
 	"type": "project",
 	"url": "https://downtownrecovery.com/",
 	"summary": "Pandemic recovery trajectories across North American cities.",
-	"authors": ["Karen Chapple", "Hannah Moore", "Michael Leong", "Daniel Huang", "Amir Forouhar", "Laura Schmahmann", "Joy Wang", "Jeff Allen"],
+	"authors": ["Karen Chapple", "Hannah Moore", "Michael Leong", "Daniel Huang", "Amir Forouhar", "Laura Schmahmann", "Joy Wang", "Jeff Allen", "Julia Greenberg", "Byeonghwa Jeong", "Sarah Smith", "Irene Chang", "Ramesh Pokharel", "Isabeaux Graham", "Scott McCallum", "Yihoi Jung"],
 	"published": "2023-01-03",
 	"geography": ["Canada", "United States"],
 	"tags": ["downtowns", "activity patterns", "economy"],

@@ -3,7 +3,7 @@
 	"type": "project",
 	"url": "https://schoolofcities.github.io/place-and-politics-toronto/",
 	"summary": "A blog series mapping Toronto's election results and the city's social geography, from amalgamation in 1997 to the 2026 mayoral election.",
-	"authors": ["Zack Taylor", "Jeff Allen", "Aniket Kali"],
+	"authors": ["Zack Taylor", "Jeff Allen", "Aniket Kali", "Kaiwen Yang"],
 	"published": "2022-11-02",
 	"geography": ["Toronto, ON"],
 	"tags": ["elections", "local government", "democracy"],

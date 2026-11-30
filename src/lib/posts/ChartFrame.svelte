@@ -2,11 +2,11 @@
 	import { tick } from 'svelte';
 	import { page } from '$app/state';
 	import { base } from '$app/paths';
-	import sofcMark from './images/sofc-dot-logo.svg';
+	import sofcMark from '../images/sofc-dot-logo.svg';
 	import Dialog from './Dialog.svelte';
 	import CopyIcon from './CopyIcon.svelte';
-	import { BASE_PATH, SITE_ORIGIN } from './site.js';
-	import { formatAuthorList, licenseLabel, licenseUrl } from './meta.js';
+	import { BASE_PATH, SITE_ORIGIN } from '../site.js';
+	import { formatAuthorList, licenseLabel, licenseUrl } from '../meta.js';
 
 	let { meta, children, authors, license, chartKey, standalone } = $props();
 
@@ -36,7 +36,7 @@
 	const postPath = $derived(postRoute ? `${base}${postRoute}` : undefined);
 
 	// Everything offered in the Download menu, resolved in charts.js against what
-	// actually exists on disk (see $lib/downloads.js). Either list can be empty:
+	// actually exists on disk (see $lib/posts/downloads.js). Either list can be empty:
 	// many maps have no single tabular file worth publishing, and a chart that
 	// hasn't been through `npm run export-pngs` yet has no images.
 	const downloads = $derived(meta.downloads ?? []);

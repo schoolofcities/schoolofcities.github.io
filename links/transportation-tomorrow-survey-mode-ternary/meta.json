@@ -1,0 +1,11 @@
+{
+	"title": "Charting mode share in Toronto via ternary charts",
+	"type": "explorer",
+	"url": "https://schoolofcities.github.io/transportation-tomorrow-survey/mode-ternary",
+	"summary": "Exploring patterns of daily travel mode share by place and demographic group via ternary charts.",
+	"authors": ["Jeff Allen", "Polina Gorn"],
+	"published": "2026-04-30",
+	"geography": ["Ontario", "Durham Region", "York Region", "Toronto, ON", "Peel Region", "Halton Region", "Hamilton, ON", "Northumberland County", "Peterborough County", "Peterborough, ON", "Kawartha Lakes, ON", "Simcoe County", "Barrie, ON", "Orillia, ON", "Dufferin County", "Wellington County", "Guelph, ON", "Waterloo Region", "Brant County", "Brantford, ON", "Haldimand County", "Niagara Region"],
+	"tags": ["public transit", "walking", "cycling", "driving", "demographics"],
+	"project": "transportation-tomorrow-survey"
+}

@@ -1,7 +1,7 @@
 <script>
 	import { scaleTime } from 'd3';
 	import data from '../data/policy-timeline.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	const width = 1080;
 	const height = 480;

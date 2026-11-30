@@ -3,7 +3,7 @@
 	import data from '../data/turnout-by-municipality.csv';
 	import provincial from '../data/provincial-turnout.csv';
 	import federal from '../data/federal-turnout.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	// The municipality highlighted in purple, chosen in the search box under the
 	// chart's title. Empty by default, so exports and the no-JS page show the

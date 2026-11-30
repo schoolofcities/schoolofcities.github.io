@@ -8,10 +8,10 @@
 //
 // URLs come from SITE_ORIGIN, so a domain move updates this with no edit here.
 
-import { posts } from '$lib/posts.js';
+import { posts } from '$lib/posts/posts.js';
 import { lastUpdated } from '$lib/meta.js';
 import { BASE_PATH, SITE_ORIGIN } from '$lib/site.js';
-import { HOME_PROTECTED } from '$lib/homeGate.js';
+import { HOME_PROTECTED } from '$lib/home/homeGate.js';
 
 export const prerender = true;
 

@@ -1,6 +1,6 @@
 <script>
-	import { formatAuthorList, lastUpdated, licenseLabel, licenseUrl } from './meta.js';
-	import { TAGS } from './tags.js';
+	import { formatAuthorList, lastUpdated, licenseLabel, licenseUrl } from '../meta.js';
+	import { TAGS } from '../tags.js';
 
 	let { meta } = $props();
 

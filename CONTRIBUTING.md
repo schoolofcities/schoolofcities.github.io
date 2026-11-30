@@ -26,7 +26,9 @@ npm run dev
 | --- | --- |
 | `posts/<post-name>/` | One folder per post. The folder name is the page URL. |
 | `links/<item-name>/` | One folder per item hosted elsewhere (explorers, features, posts on other sites), listed on the home page alongside the posts. See [Catalogue metadata](#catalogue-metadata). |
-| `src/lib/` | Shared components (`ChartFrame`, `Header`, `Footer`, ...), global styles (`styles.css`) and helpers |
+| `src/lib/` | Site-wide components (`Header`, `Footer`, `PageHead`, `Password`), global styles (`styles.css`), fonts and images, and helpers used across the site (`meta.js`, `site.js`, `tags.js`) |
+| `src/lib/posts/` | Components and helpers for posts: `ChartFrame`, `ChartGraphic`, `Title`, `Byline`, `PostMeta`, footnotes, `downloads.js`, `posts.js` |
+| `src/lib/home/` | Components and helpers for the home page: the banner map and dot chart, the topic and geography boxes, `catalogue.js`, and `homeGate.js` (the home page's password switch) |
 | `src/routes/` | Site routes and layout |
 | `scripts/` | `validate.js`, PNG export and optimization, CSS stripping |
 | `static/` | Files served as-is |
@@ -125,7 +127,7 @@ Please don't run `npm run build` and commit its output. `build/` is gitignored a
    - Every chart uses the standard `ChartFrame` wrapper, with `chartKey` set to its id, or validation fails. Look at an existing post for examples.
    - Use one component per chart, inside the `ChartFrame`. Chart ids are also `kebab-case`. The id is set in `charts.js` and is the chart's unique URL (for sharing and embedding).
    - Each component must be named `charts/<chart-id>.svelte` to match its id, or validation fails.
-   - Inside each chart component, wrap the drawn parts (SVGs, map images, legends, labels) in `<ChartGraphic>` from `$lib/ChartGraphic.svelte`. It hides them from screen readers, which get the chart's `alt` text instead, read straight after the subtitle. Keep interactive controls (buttons, toggles, search boxes) outside it so they stay usable, and use it as many times as needed when controls sit between drawn parts. A chart with no controls just wraps everything once. See `conversions-by-cma.svelte` for a chart with controls. Validation fails if a chart component doesn't use it.
+   - Inside each chart component, wrap the drawn parts (SVGs, map images, legends, labels) in `<ChartGraphic>` from `$lib/posts/ChartGraphic.svelte`. It hides them from screen readers, which get the chart's `alt` text instead, read straight after the subtitle. Keep interactive controls (buttons, toggles, search boxes) outside it so they stay usable, and use it as many times as needed when controls sit between drawn parts. A chart with no controls just wraps everything once. See `conversions-by-cma.svelte` for a chart with controls. Validation fails if a chart component doesn't use it.
    - If you add your own images to `images/` (e.g. exported from QGIS), optimize them now, not at the end: run `npm run optimize-pngs -- --post your-post-name`. It writes a `-opt.png` candidate next to each original. Check it looks right (thin lines, small dots and small text are most at risk), then re-run with `--accept` to replace the original.
    - Check your work against the [visualization review checklist](docs/visualization-review-checklist.md) (chart design, colour, accessibility) and the [writing review checklist](docs/writing-posts-review-checklist.md) (structure, voice, attribution).
 

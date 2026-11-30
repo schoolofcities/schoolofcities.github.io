@@ -92,7 +92,7 @@ async function main() {
 		server: { middlewareMode: true },
 		optimizeDeps: { noDiscovery: true }
 	});
-	const { posts, chartEntries } = await devServer.ssrLoadModule('/src/lib/posts.js');
+	const { posts, chartEntries } = await devServer.ssrLoadModule('/src/lib/posts/posts.js');
 	await devServer.close();
 
 	let targets = chartEntries;

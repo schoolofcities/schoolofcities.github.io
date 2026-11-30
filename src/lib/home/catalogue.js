@@ -3,7 +3,7 @@
 //
 // Only each folder's meta.json and card.png are read here, not charts.js or the
 // page bodies, so importing this adds very little to a page's JavaScript.
-import { lastUpdated } from './meta.js';
+import { lastUpdated } from '../meta.js';
 
 const postMetas = import.meta.glob('/posts/*/meta.json', { eager: true, import: 'default' });
 const postCards = import.meta.glob('/posts/*/card.png', { eager: true, query: '?url', import: 'default' });
@@ -11,6 +11,24 @@ const linkMetas = import.meta.glob('/links/*/meta.json', { eager: true, import: 
 const linkCards = import.meta.glob('/links/*/card.png', { eager: true, query: '?url', import: 'default' });
 
 const idOf = (path) => path.split('/')[2];
+
+/**
+ * What readers see is how a piece is used, not how it was made: posts and
+ * features are both read start to finish, so both are "Read". The type in
+ * meta.json keeps the post/feature distinction for our own planning and is
+ * never shown. Labels, descriptions, and colours (a brand token from styles.css)
+ * for the home page filters, cards, and banner dot chart, in display order.
+ */
+export const KINDS = [
+	['read', 'Read', 'Visual essays, data stories, and blog posts.', '--brandLightBlue'],
+	['explore', 'Explore', 'Data tools, interactive maps, and dashboards.', '--brandLightGreen'],
+	['project', 'Projects', 'Groups of related pieces from one project.', '--brandYellow']
+];
+
+/** Each kind's colour as a CSS value, e.g. `var(--brandLightBlue)`, the one place it is set. */
+export const KIND_COLOUR = Object.fromEntries(KINDS.map(([kind, , , token]) => [kind, `var(${token})`]));
+
+const KIND_OF_TYPE = { post: 'read', feature: 'read', explorer: 'explore', project: 'project' };
 
 /**
  * `href` is a site path for a post (the page adds the base path) and a full
@@ -22,6 +40,7 @@ function toItem(id, meta, card, internal) {
 		id,
 		title: meta.title,
 		type: meta.type,
+		kind: KIND_OF_TYPE[meta.type],
 		summary: meta.summary,
 		authors: meta.authors ?? [],
 		published: meta.published,
@@ -59,12 +78,6 @@ const newestFirst = (a, b) =>
 
 export const catalogue = items.sort(newestFirst);
 
-export const TYPES = [
-	['post', 'Post'],
-	['feature', 'Story'],
-	['explorer', 'Explorer'],
-	['project', 'Collection']
-];
 /** A tag (stored lowercase) as it is shown: "public transit" becomes "Public Transit". */
 export const capitalize = (tag) => tag.replace(/(^|[\s-])(\p{L})/gu, (_, gap, letter) => gap + letter.toUpperCase());
 

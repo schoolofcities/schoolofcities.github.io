@@ -1,0 +1,25 @@
+{
+	"title": "Transit-oriented development case study: Cooksville station",
+	"type": "feature",
+	"url": "https://schoolofcities.github.io/tod-canada/case-study/cooksville",
+	"summary": "How can we build complete, family-friendly communities while managing flood risk?",
+	"authors": [
+		"Sarah Chan",
+		"Kathryn Exon Smith",
+		"Anika Reisha Taboy",
+		"Jeff Allen",
+		"Polina Gorn",
+		"Isabeaux Graham"
+	],
+	"published": "2026-06-09",
+	"geography": [
+		"Mississauga, ON"
+	],
+	"tags": [
+		"transit-oriented development",
+		"public transit",
+		"housing",
+		"land use"
+	],
+	"project": "transit-oriented-development"
+}

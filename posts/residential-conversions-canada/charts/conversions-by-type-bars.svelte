@@ -4,7 +4,7 @@
 	import singleToMultiple from '../images/conversion-single-to-multiple-legend.svg';
 	import multipleToMultiple from '../images/conversion-multiple-to-multiple-legend.svg';
 	import nonResToRes from '../images/conversion-non-residential-to-residential-legend.svg';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	const fmt = format(',');
 

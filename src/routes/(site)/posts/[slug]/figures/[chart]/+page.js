@@ -1,4 +1,4 @@
-import { posts, chartEntries } from '$lib/posts.js';
+import { posts, chartEntries } from '$lib/posts/posts.js';
 import { error } from '@sveltejs/kit';
 
 export const prerender = true;

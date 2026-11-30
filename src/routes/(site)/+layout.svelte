@@ -13,7 +13,7 @@
 	import Header from '$lib/Header.svelte';
 	import Footer from '$lib/Footer.svelte';
 	import { unlocked } from '$lib/gate.svelte.js';
-	import { HOME_PROTECTED } from '$lib/homeGate.js';
+	import { HOME_PROTECTED } from '$lib/home/homeGate.js';
 
 	let { children } = $props();
 

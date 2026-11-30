@@ -1,0 +1,24 @@
+{
+	"title": "Transit-oriented development case study: Arbutus station",
+	"type": "feature",
+	"url": "https://schoolofcities.github.io/tod-canada/case-study/arbutus",
+	"summary": "How can we preserve the best features of established neighbourhoods while increasing density around transit?",
+	"authors": [
+		"Sarah Chan",
+		"Kathryn Exon Smith",
+		"Anika Reisha Taboy",
+		"Isabeaux Graham",
+		"Jeff Allen"
+	],
+	"published": "2026-06-09",
+	"geography": [
+		"Vancouver, BC"
+	],
+	"tags": [
+		"transit-oriented development",
+		"public transit",
+		"housing",
+		"land use"
+	],
+	"project": "transit-oriented-development"
+}

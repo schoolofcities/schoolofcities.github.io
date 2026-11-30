@@ -1,0 +1,25 @@
+{
+	"title": "Transit-oriented development case study: McKernan/Belgravia station",
+	"type": "feature",
+	"url": "https://schoolofcities.github.io/tod-canada/case-study/mckernan-belgravia",
+	"summary": "How can we build infill in a mature community with strategic infrastructure investments to support high-capacity transit ridership?",
+	"authors": [
+		"Sarah Chan",
+		"Anika Reisha Taboy",
+		"Matti Siemiatycki",
+		"Kathryn Exon Smith",
+		"Isabeaux Graham",
+		"Jeff Allen"
+	],
+	"published": "2026-06-09",
+	"geography": [
+		"Edmonton, AB"
+	],
+	"tags": [
+		"transit-oriented development",
+		"public transit",
+		"housing",
+		"land use"
+	],
+	"project": "transit-oriented-development"
+}

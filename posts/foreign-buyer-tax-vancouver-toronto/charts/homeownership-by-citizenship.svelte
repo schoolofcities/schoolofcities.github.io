@@ -1,7 +1,7 @@
 <script>
 	import { scaleLinear } from 'd3';
 	import data from '../data/homeownership-by-citizenship.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	const cmaOrder = ['Vancouver CMA', 'Toronto CMA', 'Montreal CMA', 'Edmonton CMA'];
 	const fbtInfo = {

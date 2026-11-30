@@ -1,7 +1,7 @@
 <script>
 	import { scaleLinear } from 'd3';
 	import data from '../data/rent-gap.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	const regionOrder = ['B.C.', 'Ontario'];
 	const regionLabels = { 'B.C.': 'British Columbia', Ontario: 'Ontario' };

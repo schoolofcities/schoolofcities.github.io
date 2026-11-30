@@ -1,7 +1,7 @@
 <script>
-	import PostMeta from '$lib/PostMeta.svelte';
-	import Title from '$lib/Title.svelte';
-	import Byline from '$lib/Byline.svelte';
+	import PostMeta from '$lib/posts/PostMeta.svelte';
+	import Title from '$lib/posts/Title.svelte';
+	import Byline from '$lib/posts/Byline.svelte';
 	import Password from '$lib/Password.svelte';
 
 	let { data } = $props();

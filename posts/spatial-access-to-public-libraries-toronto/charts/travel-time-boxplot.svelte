@@ -1,7 +1,7 @@
 <script>
 	import { scaleLinear } from 'd3';
 	import percentiles from '../data/travel_time_percentiles.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	// Each group's darkest choropleth-ramp color from demographics-grid.svelte, so a
 	// group is the same color in every chart on this page.

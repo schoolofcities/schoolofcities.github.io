@@ -1,0 +1,24 @@
+{
+	"title": "Transit-oriented development case study: Panama station",
+	"type": "feature",
+	"url": "https://schoolofcities.github.io/tod-canada/case-study/panama",
+	"summary": "How can strategic development, civic infrastructure investment, and inclusive planning transform a suburban terminal into a vibrant transit-oriented community?",
+	"authors": [
+		"Sarah Chan",
+		"Kathryn Exon Smith",
+		"Anika Reisha Taboy",
+		"Isabeaux Graham",
+		"Jeff Allen"
+	],
+	"published": "2026-06-09",
+	"geography": [
+		"Brossard, QC"
+	],
+	"tags": [
+		"transit-oriented development",
+		"public transit",
+		"housing",
+		"land use"
+	],
+	"project": "transit-oriented-development"
+}

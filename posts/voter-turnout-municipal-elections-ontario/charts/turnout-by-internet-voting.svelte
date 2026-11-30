@@ -2,7 +2,7 @@
 	import { scaleLinear, median, extent } from 'd3';
 	import turnout from '../data/turnout-by-municipality.csv';
 	import internet from '../data/internet-voting.csv';
-	import ChartGraphic from '$lib/ChartGraphic.svelte';
+	import ChartGraphic from '$lib/posts/ChartGraphic.svelte';
 
 	const startedColor = 'var(--brandMedBlue)';
 	const stoppedColor = 'var(--brandRed)';
