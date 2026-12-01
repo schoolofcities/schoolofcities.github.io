@@ -1,0 +1,21 @@
+{
+	"title": "Exploring e-bike usage in Toronto's Bike Share system",
+	"type": "post",
+	"url": "https://schoolofcities.github.io/bike-share-toronto/efit-analysis",
+	"summary": "Comparing e-bike and classic bike trips on Bike Share Toronto in June 2024: e-bike riders went further, faster, and up more hills.",
+	"authors": ["Lanrick Bennett Jr.", "Scott McCallum", "Jeff Allen"],
+	"published": "2024-12-11",
+	"geography": ["Toronto, ON"],
+	"tags": ["cycling", "activity patterns"],
+	"documents": [
+		{
+			"relation": "from",
+			"type": "code",
+			"authors": ["School of Cities"],
+			"year": 2024,
+			"title": "Bike Share Toronto",
+			"link": "https://github.com/schoolofcities/bike-share-toronto",
+			"linkType": "GitHub"
+		}
+	]
+}
