@@ -139,9 +139,9 @@
 		width: 100%;
 		min-width: 0;
 		font-family: OpenSans;
-		font-size: 15px;
+		font-size: 13px;
 		line-height: 20px;
-		color: color-mix(in srgb, var(--brandDarkBlue) 80%, transparent);
+		color: var(--brandBlack);
 		background-color: var(--brandWhite);
 		border: solid 1px var(--brandDarkBlue);
 		border-radius: 0;
@@ -185,7 +185,7 @@
 	}
 
 	input::placeholder {
-		color: color-mix(in srgb, var(--brandDarkBlue) 80%, transparent);
+		color: var(--brandBlack);
 		opacity: 1;
 	}
 

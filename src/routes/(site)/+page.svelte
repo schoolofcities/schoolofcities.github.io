@@ -319,6 +319,7 @@
 					}}
 				>
 					About
+					<span class="down" aria-hidden="true"></span>
 				</a>
 			</div>
 		</form>
@@ -586,10 +587,10 @@
 	input[type='search'] {
 		box-sizing: border-box;
 		font-family: OpenSans;
-		font-size: 15px;
+		font-size: 13px;
 		line-height: 20px;
-		/* Dark blue at 80% opacity, for what is typed and the placeholder alike. */
-		color: color-mix(in srgb, var(--brandDarkBlue) 80%, transparent);
+		/* Black, for what is typed and the placeholder alike. */
+		color: var(--brandBlack);
 		background-color: var(--brandWhite);
 		border: solid 1px var(--brandDarkBlue);
 		border-radius: 0;
@@ -598,7 +599,7 @@
 	}
 
 	input::placeholder {
-		color: color-mix(in srgb, var(--brandDarkBlue) 80%, transparent);
+		color: var(--brandBlack);
 		opacity: 1;
 	}
 
@@ -619,18 +620,28 @@
 		font-family: OpenSansBold;
 		font-size: 15px;
 		line-height: 20px;
-		color: var(--brandWhite);
-		background-color: var(--brandDarkBlue);
+		color: var(--brandDarkBlue);
+		background-color: var(--brandWhite);
 		text-decoration: none;
 		border: solid 1px var(--brandDarkBlue);
 		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
 		transition: background-color 0.15s, color 0.15s;
 	}
 
-	/* The reverse on hover, the opposite of Load more: white, with dark blue text and arrow. */
+	/* Like Load more and Back to top: a 2px outline on hover, no fill, and the padding gives up the
+	   extra pixel so the button doesn't grow. */
 	.about-link:hover {
-		color: var(--brandDarkBlue);
-		background-color: var(--brandWhite);
+		border-width: 2px;
+		padding: 7px 16px;
+	}
+
+	/* A small solid triangle pointing down, drawn with borders (the arrow glyphs were taken out). */
+	.down {
+		width: 0;
+		height: 0;
+		border-left: 5px solid transparent;
+		border-right: 5px solid transparent;
+		border-top: 7px solid currentColor;
 	}
 
 	.about-link:focus-visible {
@@ -1338,7 +1349,7 @@
 
 		/* The About band's type about 15% smaller on phones, line heights scaled with it. */
 		.band-title {
-			font-size: 21px;
+			font-size: 28px;
 		}
 
 		.band-item h4 {
@@ -1365,16 +1376,71 @@
 			padding-top: 48px;
 		}
 
+		/* 20px between all the boxes and buttons, across and down. */
+		.toolbar {
+			gap: 20px;
+		}
+
+		/* Search and the Topic and Geography boxes take the full width; under them, the count at the left
+		   and About at the right, on one row. */
 		.fields {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 20px;
+		}
+
+		.pair {
+			gap: 20px;
+		}
+
+		/* The search cell steps out of the way so its parts line up with the other rows. */
+		.search-cell {
+			display: contents;
+		}
+
+		.search-cell input,
+		.pair {
+			grid-column: 1 / -1;
+		}
+
+		.search-cell input {
+			order: 1;
+		}
+
+		.pair {
+			order: 2;
+		}
+
+		.under {
+			order: 3;
+			grid-column: 1;
+			position: static;
+			margin-top: 0;
 		}
 
 		.about-link {
-			justify-self: start;
+			order: 4;
+			grid-column: 2;
+			justify-self: end;
+			/* About 30% smaller than on larger screens. */
+			padding: 6px 12px;
+			gap: 6px;
+			font-size: 11px;
+			line-height: 15px;
+		}
+
+		.about-link:hover {
+			padding: 5px 11px;
+		}
+
+		.down {
+			border-left-width: 3.5px;
+			border-right-width: 3.5px;
+			border-top-width: 5px;
 		}
 
 		.filters {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 20px;
 		}
 
 		/* One across. */
