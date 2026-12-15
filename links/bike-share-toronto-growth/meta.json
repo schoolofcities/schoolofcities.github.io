@@ -1,0 +1,14 @@
+{
+	"title": "Exploring bike share growth in Toronto",
+	"type": "explorer",
+	"url": "https://schoolofcities.github.io/bike-share-toronto/growth",
+	"summary": "Charting Bike Share Toronto's growth in ridership and stations, from about 665,000 trips in 2015 to 7.8 million in 2025.",
+	"authors": ["Michael Liu", "Jeff Allen"],
+	"published": "2023-08-25",
+	"geography": ["Toronto, ON"],
+	"tags": ["cycling", "infrastructure", "activity patterns"],
+	"changelog": [
+		{ "date": "2024-10-01", "note": "Updated" },
+		{ "date": "2026-03-01", "note": "Updated" }
+	]
+}

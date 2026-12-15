@@ -48,6 +48,7 @@ function toItem(id, meta, card, internal) {
 		tags: meta.tags ?? [],
 		geography: meta.geography ?? [],
 		project: meta.project,
+		listed: meta.listed !== false,
 		href: internal ? `/posts/${id}/` : meta.url,
 		external: !internal,
 		card
@@ -76,7 +77,9 @@ for (const item of items) item.partOf = item.project ? projectTitles[item.projec
 const newestFirst = (a, b) =>
 	b.updated.localeCompare(a.updated) || b.published.localeCompare(a.published) || a.title.localeCompare(b.title);
 
-export const catalogue = items.sort(newestFirst);
+// An item with `"listed": false` in its meta.json stays in the repo, and its pieces still name it as
+// their project, but it isn't shown anywhere on the home page.
+export const catalogue = items.filter((item) => item.listed).sort(newestFirst);
 
 /** A tag (stored lowercase) as it is shown: "public transit" becomes "Public Transit". */
 export const capitalize = (tag) => tag.replace(/(^|[\s-])(\p{L})/gu, (_, gap, letter) => gap + letter.toUpperCase());

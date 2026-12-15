@@ -1,0 +1,10 @@
+{
+	"title": "Bike Share activity during World Cup match days",
+	"type": "explorer",
+	"url": "https://schoolofcities.github.io/fifa-world-cup-2026/bike-share-toronto",
+	"summary": "How Bike Share activity in Toronto changed before, during, and after the six FIFA World Cup 2026 matches in the city, compared to a typical day.",
+	"authors": ["Jeff Allen"],
+	"published": "2026-07-03",
+	"geography": ["Toronto, ON"],
+	"tags": ["cycling", "activity patterns"]
+}

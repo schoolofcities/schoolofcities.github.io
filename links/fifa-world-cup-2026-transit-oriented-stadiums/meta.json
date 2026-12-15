@@ -1,0 +1,10 @@
+{
+	"title": "Transit-oriented stadiums",
+	"type": "feature",
+	"url": "https://schoolofcities.github.io/fifa-world-cup-2026/transit-oriented-stadiums",
+	"summary": "Mapping how far you can travel in 60 minutes by public transit from each FIFA World Cup 2026 stadium, and how many people live within that reach.",
+	"authors": ["Jeff Allen"],
+	"published": "2026-06-22",
+	"geography": ["Canada", "United States", "Mexico", "Vancouver, BC", "Toronto, ON", "Mexico City, CDMX", "Guadalajara, JAL", "Los Angeles, CA", "New York, NY", "Seattle, WA", "Atlanta, GA", "Philadelphia, PA", "Houston, TX", "San Francisco, CA", "Miami, FL", "Dallas, TX", "Kansas City, MO", "Boston, MA"],
+	"tags": ["public transit", "accessibility", "infrastructure"]
+}

@@ -1,0 +1,10 @@
+{
+	"title": "Canadian census boundaries",
+	"type": "explorer",
+	"url": "https://schoolofcities.github.io/canadian-census-boundaries/",
+	"summary": "An interactive map for viewing historical census boundaries in Canada, from 1851 to 2026.",
+	"authors": ["Jeff Allen"],
+	"published": "2026-12-14",
+	"geography": ["Canada", "Alberta", "British Columbia", "Manitoba", "New Brunswick", "Newfoundland and Labrador", "Northwest Territories", "Nova Scotia", "Nunavut", "Ontario", "Prince Edward Island", "Quebec", "Saskatchewan", "Yukon", "Abbotsford, BC", "Barrie, ON", "Belleville, ON", "Brantford, ON", "Calgary, AB", "Chilliwack, BC", "Drummondville, QC", "Edmonton, AB", "Fredericton, NB", "Greater Sudbury, ON", "Guelph, ON", "Halifax, NS", "Hamilton, ON", "Kamloops, BC", "Kelowna, BC", "Kingston, ON", "Kitchener, ON", "Lethbridge, AB", "London, ON", "Moncton, NB", "Montreal, QC", "Nanaimo, BC", "Oshawa, ON", "Ottawa, ON", "Peterborough, ON", "Quebec, QC", "Red Deer, AB", "Regina, SK", "Saguenay, QC", "Saint John, NB", "St. Catharines, ON", "St. John's, NL", "Saskatoon, SK", "Sherbrooke, QC", "Thunder Bay, ON", "Toronto, ON", "Trois-Rivieres, QC", "Vancouver, BC", "Victoria, BC", "Windsor, ON", "Winnipeg, MB"],
+	"tags": ["demographics", "history"]
+}

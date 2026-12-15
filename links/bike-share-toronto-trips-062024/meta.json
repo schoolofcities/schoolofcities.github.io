@@ -1,0 +1,10 @@
+{
+	"title": "Mapping bike share trips in Toronto",
+	"type": "feature",
+	"url": "https://schoolofcities.github.io/bike-share-toronto/trips-062024",
+	"summary": "Estimating and mapping the route of every Bike Share trip in Toronto in June 2024, all 762,760 of them.",
+	"authors": ["Jeff Allen"],
+	"published": "2024-08-27",
+	"geography": ["Toronto, ON"],
+	"tags": ["cycling", "activity patterns"]
+}
