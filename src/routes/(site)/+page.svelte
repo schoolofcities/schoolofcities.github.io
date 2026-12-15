@@ -91,11 +91,12 @@
 	const services = [
 		{
 			name: 'Within the School of Cities',
-			text: "We make the maps, charts, and data stories for much of the School of Cities' and affiliates' research and knowledge mobilization."
+			text: "We make the maps and data visualizations for much of the School of Cities' and affiliates' research and knowledge mobilization products. These range from one-off graphics for reports and online publications to longer form visual essays, data tools, and dashboards aimed at communicating urban research to varied audiences."
 		},
 		{
-			name: 'For partners',
-			text: 'Beyond our core work, we occasionally collaborate with researchers, centres, and units across the University of Toronto, as well as with outside organizations, helping create maps, charts, data stories, and interactive tools.'
+			name: 'Working with us',
+			contact: true,
+			text: 'Beyond our core work, we occasionally collaborate with researchers, centres, and units across the University of Toronto, as well as with outside organizations. We are happy to answer questions, offer advice, and point to or adapt resources for free. For collaboration on larger projects, we typically need funding to help pay for a research assistant\'s salary.'
 		}
 	];
 
@@ -104,7 +105,7 @@
 	const practices = [
 		{
 			name: 'Open source',
-			text: 'Almost everything we make uses open-source tools, is hosted on GitHub, and is reproducible. See each project\'s page or repository for its code, data, and methods.',
+			text: 'Almost everything we make is built with open-source software and publicly available data, is hosted on GitHub, and is designed to be reproducible. See each project\'s page or repository for its code, data, and methods.',
 			href: 'https://github.com/schoolofcities',
 			linkText: 'School of Cities on GitHub'
 		},
@@ -123,7 +124,7 @@
 		},
 		{
 			name: 'Workshops',
-			text: "We offer bespoke workshops and training, from short sessions of about two hours to intensive multi-day workshops. We start from your group's current level expertise and build practical skills in mapping, data visualization, and storytelling.",
+			text: "We occasionally run bespoke workshops and training, from short sessions of about two hours to intensive multi-day workshops. We start from your group's current level of expertise and build practical skills in mapping, data visualization, and storytelling.",
 			href: '#contact',
 			external: false
 		},
@@ -370,6 +371,12 @@
 				</li>
 			{/each}
 		</ul>
+
+		<div class="more-row">
+			<button type="button" class="top on-white" onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+				Back to top
+			</button>
+		</div>
 	</div>
 </section>
 
@@ -386,16 +393,11 @@
 					<div class="band-item">
 						<h4>{item.name}</h4>
 						<p>{item.text}</p>
+						{#if item.contact}
+							<a class="arrow" href="#contact" onclick={slideTo}>Get in touch</a>
+						{/if}
 					</div>
 				{/each}
-				<div class="band-item">
-					<h4>Working with us</h4>
-					<p>
-						Quick questions, short conversations, and pointers to resources we already have are free, so just ask, even if
-						you have no budget. For larger projects, we typically need funding to help pay for a research assistant's salary.
-					</p>
-					<a class="arrow" href="#contact" onclick={slideTo}>Get in touch</a>
-				</div>
 			</div>
 		</div>
 
@@ -464,7 +466,7 @@
 		   it; never less than the content needs. */
 		display: flex;
 		align-items: center;
-		min-height: 54vh;
+		min-height: min(54vh, 520px);
 		z-index: 1;
 		box-sizing: border-box;
 		/* On top, the same line as the About band's edges and inner dividers; medium blue below. */
@@ -993,9 +995,9 @@
 	.projects-intro {
 		margin: 10px 0 36px;
 		font-family: OpenSans;
-		font-size: 16px;
+		font-size: 15px;
 		line-height: 24px;
-		color: var(--brandGray70);
+		color: var(--brandBlack);
 	}
 
 	.more {
@@ -1142,7 +1144,7 @@
 	.about-band h2 {
 		margin: 0;
 		padding: 10px 0 70px;
-		font-size: clamp(30px, calc(2.8vw + 2px), 42px);
+		font-size: 39px;
 		line-height: 1.02;
 		letter-spacing: -0.01em;
 		font-family: TradeGothicBold;
@@ -1337,10 +1339,6 @@
 		/* The About band's type about 15% smaller on phones, line heights scaled with it. */
 		.band-title {
 			font-size: 21px;
-		}
-
-		.about-band h2 {
-			font-size: 26px;
 		}
 
 		.band-item h4 {
