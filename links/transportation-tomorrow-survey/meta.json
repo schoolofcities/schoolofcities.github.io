@@ -1,6 +1,7 @@
 {
 	"title": "Travel patterns in the Toronto region",
 	"type": "project",
+	"listed": false,
 	"url": "https://schoolofcities.github.io/transportation-tomorrow-survey/",
 	"summary": "Maps and charts of how people travel across Toronto and the Greater Golden Horseshoe, using data from the 2022/23 Transportation Tomorrow Survey.",
 	"authors": ["Jeff Allen", "Muhammad Khalis Bin Samion", "Polina Gorn"],

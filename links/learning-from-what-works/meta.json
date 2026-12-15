@@ -1,0 +1,10 @@
+{
+	"title": "Learning from what works",
+	"type": "project",
+	"url": "https://learningfromwhatworks.ca/",
+	"summary": "Locally driven solutions to the challenges communities face across Canada, from housing and health to climate change.",
+	"authors": ["Karen Chapple", "Kathryn Exon Smith", "Priya Perwani", "An Pham", "Sarah Smith", "Anika Reisha Taboy", "Michelle Yong", "Yi Zhang", "Jeff Allen", "Isabeaux Graham", "Mieko Yao", "Tony Chang"],
+	"published": "2025-01-01",
+	"geography": ["Canada", "Manitoba", "Newfoundland and Labrador", "Alberni-Clayoquot", "Bruce County", "Grey County", "Lanark County", "Muskoka", "Oxford County", "Prescott-Russell", "Prince Edward County", "Vancouver Island", "Durham Region", "Peel Region", "York Region", "Caledon, ON", "Calgary, AB", "Chatham-Kent, ON", "Chilliwack, BC", "Chippewas of the Thames First Nation, ON", "Corner Brook, NL", "Digby, NS", "Edmonton, AB", "Fort St. John, BC", "Golden, BC", "Grande Prairie, AB", "Greater Sudbury, ON", "Hamilton, ON", "Kahnawà:ke, QC", "Kelowna, BC", "Kitchener, ON", "Langley, BC", "Laval, QC", "London, ON", "Markham, ON", "Mississauga, ON", "Moncton, NB", "Montreal, QC", "Nanaimo, BC", "New Westminster, BC", "North Grenville, ON", "Ottawa, ON", "Owen Sound, ON", "Penticton, BC", "Portage la Prairie, MB", "Portugal Cove–St. Philip's, NL", "Prince Albert, SK", "Regina, SK", "Renfrew, ON", "Richmond, BC", "Sarnia, ON", "Saskatoon, SK", "Sault Ste. Marie, ON", "Squamish, BC", "Stratford, ON", "Toronto, ON", "Vancouver, BC", "Vaughan, ON", "Victoria, BC", "Waterloo, ON", "Windsor, ON", "Yellowknife, NT"],
+	"tags": ["housing", "economy", "health", "climate", "democracy", "parks", "local government", "social services", "youth", "food"]
+}

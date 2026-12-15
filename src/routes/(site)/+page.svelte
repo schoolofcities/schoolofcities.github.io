@@ -22,6 +22,16 @@
 	const projects = catalogue.filter((item) => item.card && item.kind === 'project');
 	const FILTER_KINDS = KINDS.filter(([kind]) => kind !== 'project');
 
+	// A link to a place further down this page ("Get in touch" to Contact) slides there rather
+	// than jumping, unless the visitor has asked their device for less motion.
+	function slideTo(event) {
+		const target = document.getElementById(event.currentTarget.getAttribute('href').slice(1));
+		if (!target) return;
+		event.preventDefault();
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+	}
+
 	let query = $state('');
 	let topic = $state('');
 	let place = $state('');
@@ -81,39 +91,12 @@
 	const services = [
 		{
 			name: 'Within the School of Cities',
-			text: "We make the maps, charts, and data stories behind the School of Cities' and affiliates' research and knowledge mobilization."
+			text: "We make the maps, charts, and data stories for much of the School of Cities' and affiliates' research and knowledge mobilization."
 		},
 		{
 			name: 'For partners',
 			text: 'Beyond our core work, we occasionally collaborate with researchers, centres, and units across the University of Toronto, as well as with outside organizations, helping create maps, charts, data stories, and interactive tools.'
 		}
-	];
-
-	// The current team, lead first. A link goes to a person's School of Cities profile, if they have one.
-	const people = [
-		{ name: 'Jeff Allen, PhD', role: 'Lead and Senior Research Associate', href: 'https://schoolofcities.utoronto.ca/people/jeff-allen/' },
-		{ name: 'Scott McCallum', role: 'Research Assistant' },
-		{ name: 'Polina Gorn', role: 'Research Assistant' },
-		{ name: 'Mieko Yao', role: 'Research Assistant' },
-		{ name: 'Kaiwen Yang', role: 'Research Assistant' }
-	];
-
-	// Past staff and research assistants, as one line under the current team. From Jeff's list, by
-	// surname, with the people still on the team left out.
-	const pastPeople = [
-		'Muhammad Khalis Bin Samion',
-		'Irene Chang',
-		'Remus Herteg',
-		'Aniket Kali',
-		'Cameron Kerr',
-		'Mirola Kirollos',
-		'Teresa Lau',
-		'Chun Fu (Michael) Liu',
-		'Emily Sakaguchi',
-		'Qi-Sheng Shen',
-		'Yunhong (Doris) Tian',
-		'Xinyue (Mia) Wang',
-		'Ana-Maria Zamrii'
 	];
 
 	// How we work: how the work is made. The AI card is Jeff's wording; the Reproducible card is
@@ -127,7 +110,7 @@
 		},
 		{
 			name: 'AI',
-			text: 'We sometimes use AI to assist for specific tasks (code, web development, prototyping charts and maps), never to produce a whole piece. A person checks everything at each stage. Authors and contributors are noted on each project.'
+			text: 'We sometimes use AI to assist for specific tasks (writing code for data analysis, web development, prototyping charts and maps), never to produce a whole piece. A human checks everything at each stage. Authors and contributors are noted on each project.'
 		}
 	];
 
@@ -167,7 +150,7 @@
 	// Without scripting the grid is never switched on (see `masonry` below) and the tiles sit in
 	// plain rows.
 	const ROW = 2;
-	const GAP = 28;
+	const GAP = 32;
 	let masonry = $state(false);
 
 	function fit(node) {
@@ -224,9 +207,6 @@
 	>
 		<img src={item.card} alt="" width="1200" height="630" loading="lazy" decoding="async" />
 		<div class="card-text">
-			<!-- The kind's dot, sitting on the rule under the image. Only drawn; the kind is read out in
-			     the title instead. -->
-			<span class="kind-dot" aria-hidden="true"></span>
 			<h3 class="title">{item.title}<span class="hidden-text"> ({kindLabel[item.kind]})</span><span class="hidden-text"> (opens {item.external ? 'another site ' : ''}in a new tab)</span></h3>
 			<span class="summary">{item.summary}</span>
 			{#if footer}
@@ -265,7 +245,8 @@
 	locked={HOME_PROTECTED}
 >
 <section class="banner">
-	<BannerMap />
+	<!-- Hidden for now, to see the banner without the map. -->
+	<!-- <BannerMap /> -->
 	<div class="banner-inner">
 		<div class="intro">
 			<h1>Maps & Data Visualization</h1>
@@ -336,7 +317,7 @@
 						document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
 					}}
 				>
-					About <span class="bounce-down" aria-hidden="true"></span>
+					About
 				</a>
 			</div>
 		</form>
@@ -369,7 +350,7 @@
 				<button type="button" class="more" onclick={() => (shown += PAGE)}>Load more</button>
 			{/if}
 			<button type="button" class="top on-white" onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-				<span class="bounce" aria-hidden="true"></span> Back to top
+				Back to top
 			</button>
 		</div>
 	</div>
@@ -396,53 +377,7 @@
      medium blue band. -->
 <section class="about-band" id="about" aria-labelledby="about-heading">
 	<div class="band-inner">
-		<div class="band-intro">
-			<div class="band-head">
-				<h2 id="about-heading">About</h2>
-
-				<button type="button" class="top" onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-					<span class="bounce" aria-hidden="true"></span> Back to top
-				</button>
-			</div>
-			<p>
-				The Maps and Data Visualization team is part of the
-				<a href="https://schoolofcities.utoronto.ca/" target="_blank" rel="noopener noreferrer">School of Cities</a>
-				at the University of Toronto.
-			</p>
-		</div>
-
-		<div class="band-block">
-			<h3 class="band-title">People</h3>
-			<!-- The lead on a line of their own, then the research assistants four across. -->
-			{#each [people.slice(0, 1), people.slice(1)] as group, g}
-				<div class="band-grid" class:four={g === 1} class:team={g === 1}>
-					{#each group as person (person.name)}
-						<div class="band-item">
-							<h4>{person.name}</h4>
-							<p>{person.role}</p>
-							{#if person.href}
-								<a class="arrow" href={person.href} target="_blank" rel="noopener noreferrer">
-									Profile <span aria-hidden="true">↗</span>
-								</a>
-							{/if}
-						</div>
-					{/each}
-				</div>
-			{/each}
-			<!-- Set like a card, a heading then the names, in the first of the band's three columns. -->
-			<div class="band-grid past-people">
-				<div class="band-item">
-					<h4>Alumni</h4>
-					<!-- Each name kept whole, so a line never breaks inside one (at "Qi-Sheng", say), only
-					     between them; joined "A, B, and C" as formatAuthorList does. -->
-					<p>
-						<!-- The separators are expressions, not text, so Svelte keeps their spaces (it trims
-						     spaces at the edges of a block), and the line can break after each comma. -->
-						{#each pastPeople as name, i (name)}<span class="name">{name}</span>{#if i < pastPeople.length - 2}{', '}{:else if i === pastPeople.length - 2}{', and '}{/if}{/each}
-					</p>
-				</div>
-			</div>
-		</div>
+		<h2 id="about-heading">About</h2>
 
 		<div class="band-block">
 			<h3 class="band-title">What we do</h3>
@@ -454,12 +389,12 @@
 					</div>
 				{/each}
 				<div class="band-item">
-					<h4>How we work</h4>
+					<h4>Working with us</h4>
 					<p>
 						Quick questions, short conversations, and pointers to resources we already have are free, so just ask, even if
 						you have no budget. For larger projects, we typically need funding to help pay for a research assistant's salary.
 					</p>
-					<a class="arrow" href="#contact">Get in touch <span aria-hidden="true">↓</span></a>
+					<a class="arrow" href="#contact" onclick={slideTo}>Get in touch</a>
 				</div>
 			</div>
 		</div>
@@ -473,7 +408,7 @@
 						<p>{item.text}</p>
 						{#if item.href}
 							<a class="arrow" href={item.href} target="_blank" rel="noopener noreferrer">
-								{item.linkText} <span aria-hidden="true">↗</span>
+								{item.linkText}
 							</a>
 						{/if}
 					</div>
@@ -493,8 +428,9 @@
 							href={item.href}
 							target={item.external ? '_blank' : undefined}
 							rel={item.external ? 'noopener noreferrer' : undefined}
+							onclick={item.external ? undefined : slideTo}
 						>
-							{item.external ? 'Visit' : 'Get in touch'} <span aria-hidden="true">{item.external ? '↗' : '↓'}</span>
+							{item.external ? 'Visit' : 'Get in touch'}
 						</a>
 					</div>
 				{/each}
@@ -503,6 +439,7 @@
 
 		<div class="band-block" id="contact">
 			<h3 class="band-title">Contact</h3>
+			<p>The Maps and Data Visualization team is led by <a href="https://schoolofcities.utoronto.ca/people/jeff-allen/" target="_blank" rel="noopener">Jeff Allen</a>, Senior Research Associate at the School of Cities.</p>
 			<p>
 				Questions about a project, a dataset, or training? Send an email to:
 				<a href="mailto:jeff.allen@utoronto.ca">jeff.allen@utoronto.ca</a>
@@ -512,7 +449,7 @@
 		<!-- A second way back up, at the very end of the band, for whoever has read to the bottom. -->
 		<div class="band-foot">
 			<button type="button" class="top" onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-				<span class="bounce" aria-hidden="true"></span> Back to top
+				Back to top
 			</button>
 		</div>
 	</div>
@@ -523,18 +460,22 @@
 	.banner {
 		position: relative;
 		overflow: hidden;
-		/* Two thirds of the window's height on a desktop, with the content centred in
+		/* A little over half of the window's height on a desktop, with the content centred in
 		   it; never less than the content needs. */
 		display: flex;
 		align-items: center;
-		min-height: 67vh;
+		min-height: 54vh;
 		z-index: 1;
 		box-sizing: border-box;
-		/* The same line as the About band's edges and inner dividers, top and bottom. */
+		/* On top, the same line as the About band's edges and inner dividers; medium blue below. */
 		border-top: 1px solid var(--ruleOnBlue);
-		border-bottom: 1px solid var(--ruleOnBlue);
-		/* TRIAL: medium blue in place of --brandDarkBlue. */
-		background-color: var(--brandMedBlue);
+		border-bottom: 1px solid var(--brandMedBlue);
+		/* Dark blue at the top left, shading only a little way towards medium blue at the bottom right. */
+		background: linear-gradient(
+			to bottom right,
+			var(--brandDarkBlue),
+			color-mix(in srgb, var(--brandDarkBlue) 65%, var(--brandMedBlue))
+		);
 		color: var(--brandWhite);
 	}
 
@@ -549,7 +490,7 @@
 		max-width: 1560px;
 		margin: 0 auto;
 		/* The sides line up with the header's logo (left) and links (right). */
-		padding: 69px 36px 85px 44px;
+		padding: 36px 36px 44px 44px;
 	}
 
 	/* One line on a wide screen, sized to fit the text column; it wraps where the
@@ -562,9 +503,11 @@
 
 	h1 {
 		margin: 0;
-		/* The yellow line a post's title band has, between the title and the line under it. */
+		/* The School of Cities main site's colour strip, as the line under the title: light blue
+		   through yellow to red, from the brand colours. */
 		padding-bottom: 20px;
-		border-bottom: 2px solid var(--brandYellow);
+		border-bottom: 3px solid;
+		border-image: linear-gradient(to right, var(--brandLightBlue), var(--brandYellow), var(--brandRed)) 1;
 		width: fit-content; /* so the line is as long as the title */
 		white-space: nowrap;
 		font-size: clamp(31px, calc(4.8vw - 9px), 63px);
@@ -595,7 +538,8 @@
 	/* The gap before the About band is the bottom padding. */
 	.work {
 		padding: 72px 0 104px;
-		background-color: var(--brandWhite);
+		/* The same off-white as the background of a post (--brandPageBackground in styles.css). */
+		background-color: var(--brandPageBackground);
 	}
 
 	.inner {
@@ -621,7 +565,7 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		align-items: center;
-		gap: 10px 28px;
+		gap: 10px 32px;
 	}
 
 	.fields input {
@@ -633,7 +577,7 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		/* The same as between the columns, so all three boxes are evenly spaced. */
-		gap: 28px;
+		gap: 32px;
 	}
 
 	/* The Topic and Geography boxes are set the same way, in Combobox.svelte. */
@@ -645,9 +589,10 @@
 		/* Dark blue at 80% opacity, for what is typed and the placeholder alike. */
 		color: color-mix(in srgb, var(--brandDarkBlue) 80%, transparent);
 		background-color: var(--brandWhite);
-		border: solid 2px var(--brandDarkBlue);
+		border: solid 1px var(--brandDarkBlue);
 		border-radius: 0;
 		padding: 8px 13px;
+		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
 	}
 
 	input::placeholder {
@@ -675,7 +620,8 @@
 		color: var(--brandWhite);
 		background-color: var(--brandDarkBlue);
 		text-decoration: none;
-		border: solid 2px var(--brandDarkBlue);
+		border: solid 1px var(--brandDarkBlue);
+		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
 		transition: background-color 0.15s, color 0.15s;
 	}
 
@@ -688,33 +634,6 @@
 	.about-link:focus-visible {
 		outline: 2px solid var(--brandMedBlue);
 		outline-offset: 3px;
-	}
-
-	/* A solid triangle pointing down. */
-	.bounce-down {
-		display: inline-block;
-		width: 0;
-		height: 0;
-		border-top: 8px solid currentColor;
-		border-right: 6px solid transparent;
-		border-left: 6px solid transparent;
-		animation: bounce-down 1.6s ease-in-out infinite;
-	}
-
-	@keyframes bounce-down {
-		0%,
-		100% {
-			transform: translateY(-2px);
-		}
-		50% {
-			transform: translateY(3px);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.bounce-down {
-			animation: none;
-		}
 	}
 
 	.row {
@@ -794,12 +713,12 @@
 
 
 	/* The kinds at the left, each as wide as the Topic and Geography boxes: those split a third of
-	   the line in two, 28px apart, so six columns 28px apart are each exactly that wide. */
+	   the line in two, 32px apart, so six columns 32px apart are each exactly that wide. */
 	.filters {
 		display: grid;
 		grid-template-columns: repeat(6, minmax(0, 1fr));
 		align-items: stretch;
-		gap: 20px 28px;
+		gap: 20px 32px;
 		width: 100%;
 	}
 
@@ -818,32 +737,21 @@
 		font-family: OpenSans;
 		color: var(--brandGray65);
 		background: var(--brandWhite);
-		border: solid 2px var(--brandDarkBlue);
+		border: solid 1px var(--brandDarkBlue);
 		border-radius: 0;
 		cursor: pointer;
-		/* A flat, hard shadow, so each sits raised like a key; it presses down into it on hover and
-		   stays down when chosen. */
-		box-shadow: 3px 3px 0 var(--brandDarkBlue);
-		transition: box-shadow 0.1s, transform 0.1s, opacity 0.15s;
+		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
+		transition: opacity 0.15s;
 	}
 
-	.filters button:hover,
-	.filters button[aria-pressed='true'] {
-		box-shadow: 1px 1px 0 var(--brandDarkBlue);
-		transform: translate(2px, 2px);
-	}
-
-	/* With another kind chosen: faded right back and flat, no shadow. It comes back on hover, since
-	   it can still be clicked to switch to it. */
+	/* With another kind chosen: faded right back. It comes back on hover, since it can still be
+	   clicked to switch to it. */
 	.filters button:not(.on) {
 		opacity: 0.4;
-		box-shadow: none;
-		transform: none;
 	}
 
 	.filters button:not(.on):hover {
 		opacity: 1;
-		box-shadow: 3px 3px 0 var(--brandDarkBlue);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -863,8 +771,8 @@
 		grid-area: 2 / 2;
 		margin-top: 2px;
 		font-family: OpenSans;
-		font-size: 14px;
-		line-height: 19px;
+		font-size: 13px;
+		line-height: 18px;
 		color: var(--brandGray55);
 	}
 
@@ -881,6 +789,9 @@
 
 	.filters button:hover {
 		color: var(--brandDarkBlue);
+		/* A heavier border on hover, with the padding a pixel less so the box doesn't change size. */
+		border-width: 2px;
+		padding: 9px 12px 11px;
 	}
 
 	/* A kind that is showing: all three when nothing is chosen, otherwise only the chosen one. Its
@@ -907,11 +818,11 @@
 		outline-offset: 3px;
 	}
 
-	/* Three across. Before the masonry script runs (or without it), plain rows 28px apart. */
+	/* Three across. Before the masonry script runs (or without it), plain rows 32px apart. */
 	.tiles {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 28px;
+		gap: 32px;
 		align-items: start;
 		margin: 0;
 		padding: 0;
@@ -919,7 +830,7 @@
 	}
 
 	/* Masonry: thin rows with no gap between them, each tile spanning as many as it needs (set in
-	   fit()), which leaves the same 28px gap below every card. ROW and GAP in the script match. */
+	   fit()), which leaves the same 32px gap below every card. ROW and GAP in the script match. */
 	.tiles.masonry {
 		grid-auto-rows: 2px;
 		row-gap: 0;
@@ -963,7 +874,9 @@
 		color: var(--brandGray90);
 		text-decoration: none;
 		background-color: var(--brandWhite);
-		border: solid 2px var(--brandDarkBlue);
+		border: solid 1px var(--brandDarkBlue);
+		/* The soft shadow of a chart frame in a post (0 0 15px, 11%), at half the strength. */
+		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
 		transition: box-shadow 0.15s, transform 0.15s;
 	}
 
@@ -986,7 +899,7 @@
 		height: auto;
 		aspect-ratio: 1200 / 630;
 		object-fit: cover;
-		border-bottom: solid 2px var(--brandDarkBlue);
+		border-bottom: solid 1px var(--brandDarkBlue);
 	}
 
 	/* Not `.text`, which styles.css uses for the post text column. */
@@ -996,24 +909,6 @@
 		padding: 13px 16px 14px;
 	}
 
-	/* A filled dot in the kind's colour inside a 1px white ring and a 2px dark blue one, centred on
-	   the 2px rule under the image (the top edge of this block is the rule's bottom edge, hence the
-	   1px), lined up with the text at the left. The white ring is an inset shadow, drawn inside the
-	   border over the fill. */
-	.kind-dot {
-		position: absolute;
-		top: -1px;
-		left: 16px;
-		width: 18px;
-		height: 18px;
-		box-sizing: border-box;
-		border-radius: 50%;
-		background-color: var(--kind);
-		border: solid 2px var(--brandDarkBlue);
-		box-shadow: inset 0 0 0 1px var(--brandWhite);
-		transform: translateY(-50%);
-	}
-
 	/* A heading, reset from the site's heading styles. */
 	.title {
 		display: block;
@@ -1021,8 +916,8 @@
 		padding: 0;
 		font-family: TradeGothicBold;
 		font-weight: normal;
-		font-size: 22px;
-		line-height: 26px;
+		font-size: 21px;
+		line-height: 25px;
 		letter-spacing: normal;
 		text-transform: none;
 		color: var(--brandDarkBlue);
@@ -1038,13 +933,13 @@
 		display: block;
 		margin-top: 6px;
 		font-family: OpenSans;
-		font-size: 14px;
-		line-height: 20px;
+		font-size: 13px;
+		line-height: 19px;
 		color: var(--brandGray90);
 	}
 
-	/* A footer under a faint rule: the authors at the left, the date at the right. A long list of
-	   authors wraps within its side, and the date stays on the first line. */
+	/* A footer under a very faint rule: the authors at the left, the date at the right. A long list
+	   of authors wraps within its side, and the date stays on the first line. */
 	.footer {
 		display: flex;
 		justify-content: space-between;
@@ -1052,17 +947,17 @@
 		gap: 4px 16px;
 		margin-top: 10px;
 		padding-top: 8px;
-		/* #ececec, halfway between the brand's two lightest greys. */
-		border-top: solid 1px color-mix(in srgb, var(--brandGray05) 50%, var(--brandGray10));
+		border-top: solid 1px var(--brandGray05);
 		font-family: OpenSans;
-		font-size: 12px;
-		line-height: 16px;
+		font-size: 11px;
+		line-height: 15px;
 		color: var(--brandGray55);
 	}
 
 	.date {
 		flex-shrink: 0;
 		text-align: right;
+		font-variant-numeric: tabular-nums;
 	}
 
 	/* Load more, and beside it a way back up. */
@@ -1105,14 +1000,15 @@
 
 	.more {
 		display: block;
-		padding: 13px 39px;
+		padding: 8px 17px;
 		font-family: OpenSansBold;
 		font-size: 15px;
-		line-height: 22px;
+		line-height: 20px;
 		color: var(--brandDarkBlue);
 		background-color: var(--brandWhite);
-		border: solid 2px var(--brandDarkBlue);
+		border: solid 1px var(--brandDarkBlue);
 		border-radius: 0;
+		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
 		cursor: pointer;
 		transition: background-color 0.15s, color 0.15s;
 	}
@@ -1144,42 +1040,20 @@
 	/* The same button on the white page, below the grid: a dark blue border to show its edge, and
 	   the size of Load more beside it. */
 	.top.on-white {
-		padding: 13px 39px;
-		font-size: 15px;
-		line-height: 22px;
+		border-width: 1px;
+		padding: 8px 17px;
 		border-color: var(--brandDarkBlue);
+		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
 	}
 
-	/* The arrow is a solid triangle pointing up, and bobs gently to say "up". */
-	.bounce {
-		display: inline-block;
-		width: 0;
-		height: 0;
-		border-bottom: 8px solid currentColor;
-		border-right: 6px solid transparent;
-		border-left: 6px solid transparent;
-		animation: bounce 1.6s ease-in-out infinite;
-	}
-
-	@keyframes bounce {
-		0%,
-		100% {
-			transform: translateY(2px);
-		}
-		50% {
-			transform: translateY(-4px);
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.bounce {
-			animation: none;
-		}
-	}
-
-	.more:hover {
-		color: var(--brandWhite);
-		background-color: var(--brandDarkBlue);
+	/* Load more and Back to top below the cards: a 1px outline, 2px on hover, no fill. The padding
+	   gives up the extra pixel so the button doesn't grow. */
+	.more:hover,
+	.top.on-white:hover {
+		color: var(--brandDarkBlue);
+		background-color: var(--brandWhite);
+		border-width: 2px;
+		padding: 7px 16px;
 	}
 
 	.hidden-text {
@@ -1210,13 +1084,47 @@
 
 	}
 
+	/* Tablets and narrow windows: the title and the dot chart side by side, not stacked. */
+	@media screen and (min-width: 700px) and (max-width: 1100px) {
+		.banner-inner {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 24px;
+		}
+	}
+
+	/* Side by side, the title and chart are a little big for their columns: both 12% smaller. */
+	@media screen and (min-width: 731px) and (max-width: 1100px) {
+		/* 15px more above and below than the 40px and 44px otherwise used here. */
+		.banner-inner {
+			padding-top: 55px;
+			padding-bottom: 59px;
+		}
+
+		h1 {
+			font-size: clamp(24px, calc(7.04vw - 8px), 55px);
+			/* The space above the yellow line, 12% less too (from 20px). */
+			padding-bottom: 18px;
+		}
+
+		/* And the space below the line (from 22px) and between the subtitle's lines (from 33.9px). */
+		.lede {
+			margin-top: 19px;
+			line-height: 30px;
+		}
+
+		.banner-inner > :global(.atlas-wrap) {
+			width: 88%;
+			justify-self: end;
+		}
+	}
+
 	/* Two across: every other tile dropped. */
 	/* ---- The about band. ---- */
 	.about-band {
 		/* Runs into the footer (the negative margin cancels the footer's own top margin). */
 		margin-bottom: -96px;
 		padding: 96px 0 160px;
-		background-color: var(--brandMedBlue);
+		background-color: var(--brandDarkBlue);
 		color: var(--brandWhite);
 		/* Top and bottom (where it meets the Projects band and the footer), the same line as between
 		   its own sections. */
@@ -1230,32 +1138,25 @@
 		padding: 0 36px 0 44px;
 	}
 
-	.band-head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px 24px;
-		margin-bottom: 28px;
-	}
-
+	/* The band's main heading, white, with a faint 1px rule the full width of the band under it. */
 	.about-band h2 {
 		margin: 0;
-		padding: 0;
-		font-size: clamp(34px, calc(3.2vw + 4px), 50px);
+		padding: 10px 0 70px;
+		font-size: clamp(30px, calc(2.8vw + 2px), 42px);
 		line-height: 1.02;
 		letter-spacing: -0.01em;
 		font-family: TradeGothicBold;
 		font-weight: normal;
-		color: var(--brandYellow);
+		color: var(--brandWhite);
 		border: none;
+		border-bottom: 1px solid var(--ruleOnBlue);
 	}
 
 	.band-title {
 		margin: 0 0 36px;
 		font-family: TradeGothicBold;
 		font-weight: normal;
-		font-size: clamp(30px, calc(2.8vw), 42px);
+		font-size: clamp(24px, calc(2.4vw - 2px), 34px);
 		line-height: 1.1;
 		color: var(--brandYellow);
 	}
@@ -1264,6 +1165,13 @@
 		margin-top: 80px;
 		padding-top: 36px;
 		border-top: solid 1px var(--ruleOnBlue);
+	}
+
+	/* The first block opens the band, so no rule or gap above it. */
+	.band-inner > .band-block:first-of-type {
+		margin-top: 0;
+		padding-top: 36px;
+		border-top: none;
 	}
 
 	/* The last Back to top, at the right like the one beside the About heading. */
@@ -1298,31 +1206,13 @@
 		margin: 0 0 18px;
 		padding: 0;
 		font-family: SourceSerif;
-		font-size: 19px;
-		line-height: 30px;
+		font-size: 17px;
+		line-height: 27px;
 		color: var(--brandWhite);
 	}
 
 	.band-item p {
 		flex: 1;
-	}
-
-	/* The research assistants, four across, below the lead. */
-	.band-grid.four {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-
-	.band-grid.team {
-		margin-top: 48px;
-	}
-
-	/* Past staff and research assistants, set well apart from the current team, one column wide. */
-	.past-people {
-		margin-top: 72px;
-	}
-
-	.past-people .name {
-		white-space: nowrap;
 	}
 
 	.about-band a {
@@ -1342,6 +1232,20 @@
 		line-height: 22px;
 	}
 
+	/* Back to top in the dark band: the flip of the white button elsewhere. Dark blue with a white
+	   outline, and white on hover. */
+	.about-band .top {
+		color: var(--brandWhite);
+		background-color: var(--brandDarkBlue);
+		border-color: var(--brandWhite);
+	}
+
+	.about-band .top:hover {
+		color: var(--brandDarkBlue);
+		background-color: var(--brandWhite);
+		border-color: var(--brandWhite);
+	}
+
 	.about-band a:focus-visible,
 	.top:focus-visible {
 		outline: 3px solid var(--brandWhite);
@@ -1356,11 +1260,6 @@
 	@media screen and (max-width: 1000px) {
 		.band-grid {
 			grid-template-columns: 1fr;
-		}
-
-		/* The research assistants two across, rather than one long column. */
-		.band-grid.four {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 
@@ -1377,6 +1276,34 @@
 		/* The fields are two columns here, so four columns match the Topic and Geography boxes. */
 		.filters {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* Two-column widths: About moves up out of its own row, to the right of the kind boxes,
+	   above Geography and level with the tops of those boxes. */
+	@media screen and (min-width: 641px) and (max-width: 1100px) {
+		.toolbar {
+			position: relative;
+		}
+
+		.fields {
+			position: static;
+		}
+
+		.about-link {
+			position: absolute;
+			top: 0;
+			right: 0;
+		}
+	}
+
+	/* A little more room at the sides on laptops. */
+	@media screen and (min-width: 1101px) and (max-width: 1450px) {
+		.banner-inner,
+		.inner,
+		.band-inner {
+			padding-right: 56px;
+			padding-left: 64px;
 		}
 	}
 
@@ -1408,11 +1335,11 @@
 		}
 
 		/* The About band's type about 15% smaller on phones, line heights scaled with it. */
-		.about-band h2 {
-			font-size: 29px;
+		.band-title {
+			font-size: 21px;
 		}
 
-		.band-title {
+		.about-band h2 {
 			font-size: 26px;
 		}
 

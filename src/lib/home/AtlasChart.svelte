@@ -265,6 +265,6 @@
 		display: block;
 		width: 100%;
 		height: auto;
-		max-height: 400px;
+		max-height: 340px;
 	}
 </style>

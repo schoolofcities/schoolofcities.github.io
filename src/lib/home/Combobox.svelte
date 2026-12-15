@@ -143,9 +143,10 @@
 		line-height: 20px;
 		color: color-mix(in srgb, var(--brandDarkBlue) 80%, transparent);
 		background-color: var(--brandWhite);
-		border: solid 2px var(--brandDarkBlue);
+		border: solid 1px var(--brandDarkBlue);
 		border-radius: 0;
 		padding: 8px 13px;
+		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
 	}
 
 	/* Room at the right for the ×, so text never runs under it. */
@@ -196,7 +197,7 @@
 	/* Directly under the box, the same width, sharing its bottom border; above the cards. */
 	.options {
 		position: absolute;
-		top: calc(100% - 2px);
+		top: calc(100% - 1px);
 		left: 0;
 		right: 0;
 		z-index: 10;
@@ -206,8 +207,9 @@
 		padding: 4px 0;
 		list-style: none;
 		background-color: var(--brandWhite);
-		border: solid 2px var(--brandDarkBlue);
+		border: solid 1px var(--brandDarkBlue);
 		border-radius: 0;
+		box-shadow: 0 0 15px rgba(0, 0, 0, 0.055);
 	}
 
 	li {
